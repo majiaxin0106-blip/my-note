@@ -1,6 +1,7 @@
 # 依赖
 node_modules/
 .npm
+package-lock.json
 
 # Next.js 构建产物
 .next/
@@ -28,3 +29,4 @@ npm-debug.log*
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+.vercel
