@@ -14,10 +14,10 @@ export default function NoteEditor({ onNoteAdded }: NoteEditorProps) {
   const [isListening, setIsListening] = useState(false)
   const [isParsing, setIsParsing] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
-  const recognitionRef = useRef<SpeechRecognition | null>(null)
+  const recognitionRef = useRef<any>(null)
 
   const startVoice = () => {
-    const SpeechRecognition = window.SpeechRecognition || (window as any).webkitSpeechRecognition
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
     if (!SpeechRecognition) {
       alert('您的浏览器不支持语音输入，请使用 Chrome 浏览器')
       return
@@ -28,7 +28,7 @@ export default function NoteEditor({ onNoteAdded }: NoteEditorProps) {
     recognition.continuous = true
     recognition.interimResults = true
 
-    recognition.onresult = (event) => {
+    recognition.onresult = (event: any) => {
       let transcript = ''
       for (let i = 0; i < event.results.length; i++) {
         transcript += event.results[i][0].transcript
