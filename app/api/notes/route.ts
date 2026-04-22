@@ -53,6 +53,31 @@ export async function POST(request: NextRequest) {
   return NextResponse.json(data)
 }
 
+// PUT /api/notes - 更新笔记
+export async function PUT(request: NextRequest) {
+  const body = await request.json()
+  const { id, content } = body
+
+  if (!id) {
+    return NextResponse.json({ error: 'Missing id' }, { status: 400 })
+  }
+
+  const newTags = await generateTags(content)
+
+  const { data, error } = await supabase
+    .from('notes')
+    .update({ content, tags: newTags })
+    .eq('id', id)
+    .select()
+    .single()
+
+  if (error) {
+    return NextResponse.json({ error: error.message }, { status: 500 })
+  }
+
+  return NextResponse.json(data)
+}
+
 // DELETE /api/notes - 删除笔记
 export async function DELETE(request: NextRequest) {
   const { searchParams } = new URL(request.url)

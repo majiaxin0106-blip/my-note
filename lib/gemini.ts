@@ -19,25 +19,25 @@ export async function generateTags(content: string): Promise<string[]> {
   }
 }
 
-export async function parseXiaohongshu(html: string, url: string): Promise<{
+export async function parseXiaohongshu(shareText: string): Promise<{
   content: string
-  images: string[]
+  source_url: string
   tags: string[]
   ai_summary: string
 }> {
   try {
-    const prompt = `你是一个小红书内容解析助手。请从以下小红书页面HTML中提取内容，返回JSON格式：
+    const prompt = `你是一个小红书内容解析助手。以下是从小红书 app 复制的分享文本，请提取内容，返回JSON格式：
 {
-  "content": "帖子正文内容（完整文字）",
-  "images": ["图片url1", "图片url2"],
-  "tags": ["标签1", "标签2", "标签3"],
+  "content": "帖子标题和正文内容（完整文字，去掉话题标签#xxx）",
+  "source_url": "文本中的小红书链接（xhslink.com 或 xiaohongshu.com 开头的URL，没有则为空字符串）",
+  "tags": ["从#话题标签和内容中提取的2-5个标签"],
   "ai_summary": "50字以内的内容摘要"
 }
 
 只返回JSON，不要其他内容。
 
-HTML内容：
-${html.slice(0, 8000)}`
+分享文本：
+${shareText.slice(0, 3000)}`
 
     const result = await geminiModel.generateContent(prompt)
     const text = result.response.text().trim()
@@ -45,8 +45,8 @@ ${html.slice(0, 8000)}`
     if (match) {
       return JSON.parse(match[0])
     }
-    return { content: '', images: [], tags: [], ai_summary: '' }
+    return { content: shareText, source_url: '', tags: [], ai_summary: '' }
   } catch {
-    return { content: '解析失败，请手动添加内容', images: [], tags: [], ai_summary: '' }
+    return { content: shareText, source_url: '', tags: [], ai_summary: '' }
   }
 }

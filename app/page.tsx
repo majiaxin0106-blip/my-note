@@ -36,6 +36,10 @@ export default function Home() {
     setShowEditor(false)
   }
 
+  const handleNoteUpdated = (updated: Note) => {
+    setNotes((prev) => prev.map((n) => n.id === updated.id ? updated : n))
+  }
+
   const handleNoteDeleted = (id: string) => {
     setNotes((prev) => prev.filter((n) => n.id !== id))
   }
@@ -121,6 +125,7 @@ export default function Home() {
                 key={note.id}
                 note={note}
                 onDelete={handleNoteDeleted}
+                onUpdate={handleNoteUpdated}
               />
             ))}
           </div>
